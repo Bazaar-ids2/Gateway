@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4.2.2
+
+      - name: Start Kong
+        run: docker compose up -d
+
+      - name: Wait for Kong to be healthy
+        run: |
+          for i in {1..10}; do
+            if curl -sf http://localhost:8001/status | grep -q "server"; then
+              echo "Kong is healthy"
+              exit 0
+            fi
+            echo "Waiting for Kong... attempt $i"
+            sleep 10
+          done
+          echo "Kong failed to start"
+          exit 1
+
+      - name: Validate kong.yaml is loaded
+        run: |
+          curl -sf http://localhost:8001/services | grep -q "users-service"
+          echo "kong.yaml loaded correctly"
+
+      - name: Validate routes exist
+        run: |
+          curl -sf http://localhost:8001/routes | grep -q "auth-route"
+          echo "Routes configured correctly"
+
+      - name: Show Kong logs on failure
+        if: failure()
+        run: docker compose logs kong
+
+      - name: Stop Kong
+        run: docker compose down
