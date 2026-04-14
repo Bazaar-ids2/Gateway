@@ -13,25 +13,39 @@ services:
         strip_path: false
 
   - name: cart-service
-    url: http://cart-service:8080
+    url: https://cart-49o2.onrender.com/carts
     routes:
       - name: cart-route
-        paths: [/api/cart]
-        strip_path: false
+        paths: [/api/carts]
+        strip_path: true
 
   - name: products-service
-    url: https://products-d72j.onrender.com
+    url: https://products-d72j.onrender.com/products
     routes:
       - name: products-route
-        paths: [/api]
+        paths: [/api/products]
+        strip_path: true
+
+  - name: category-service
+    url: https://products-d72j.onrender.com/category
+    routes:
+      - name: category-route
+        paths: [/api/category]
+        strip_path: true
+
+  - name: voucher-service
+    url: https://products-d72j.onrender.com/vouchers
+    routes:
+      - name: voucher-route
+        paths: [/api/vouchers]
         strip_path: true
 
   - name: orders-service
-    url: http://orders-service:8080
+    url: https://orders-jaf8.onrender.com/orders
     routes:
       - name: orders-route
         paths: [/api/orders]
-        strip_path: false
+        strip_path: true
 
   - name: notifications-service
     url: http://notifications-service:8080
@@ -46,6 +60,12 @@ plugins:
       origins: ["*"]
       methods: [GET, POST, PUT, DELETE, OPTIONS, PATCH]
       headers: [Authorization, Content-Type, Accept]
+
+  # - name: request-transformer
+  #   config:
+  #     add:
+  #       headers:
+  #         - "X-Internal-Token: internal-token"
 
   - name: rate-limiting
     config:
