@@ -61,11 +61,11 @@ plugins:
       methods: [GET, POST, PUT, DELETE, OPTIONS, PATCH]
       headers: [Authorization, Content-Type, Accept]
 
-  # - name: request-transformer
-  #   config:
-  #     add:
-  #       headers:
-  #         - "X-Internal-Token: internal-token"
+  - name: request-transformer
+    config:
+      add:
+        headers:
+          - "X-Internal-Token:xK9#mP2$vL5nQ8wR"
 
   - name: rate-limiting
     config:
