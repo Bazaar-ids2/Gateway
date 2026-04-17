@@ -11,37 +11,57 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v4
 
-      - name: Start Kong
+      - name: Levantar Kong
         run: docker compose up -d
 
-      - name: Wait for Kong to be healthy
+      - name: Esperar que Kong esté healthy
         run: |
-          for i in {1..10}; do
+          for i in $(seq 1 10); do
             if curl -sf http://localhost:8001/status | grep -q "server"; then
               echo "Kong is healthy"
               exit 0
             fi
-            echo "Waiting for Kong... attempt $i"
+            echo "Esperando Kong... intento $i"
             sleep 10
           done
-          echo "Kong failed to start"
+          echo "Kong no arrancó"
           exit 1
 
-      - name: Validate kong.yaml is loaded
+      - name: Validar servicios cargados
         run: |
           curl -sf http://localhost:8001/services | grep -q "users-service"
-          echo "kong.yaml loaded correctly"
+          curl -sf http://localhost:8001/services | grep -q "products-service"
+          curl -sf http://localhost:8001/services | grep -q "orders-service"
+          curl -sf http://localhost:8001/services | grep -q "cart-service"
+          echo "Todos los servicios cargados"
 
-      - name: Validate routes exist
+      - name: Validar rutas
         run: |
           curl -sf http://localhost:8001/routes | grep -q "auth-route"
-          echo "Routes configured correctly"
+          curl -sf http://localhost:8001/routes | grep -q "products-route"
+          curl -sf http://localhost:8001/routes | grep -q "orders-route"
+          curl -sf http://localhost:8001/routes | grep -q "cart-route"
+          echo "Todas las rutas configuradas"
 
-      - name: Show Kong logs on failure
+      - name: Mostrar logs en caso de fallo
         if: failure()
         run: docker compose logs kong
 
-      - name: Stop Kong
+      - name: Bajar servicios
+        if: always()
         run: docker compose down
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build imagen Docker
+        run: docker build -t bazaar-gateway:${{ github.sha }} .
+
+      - name: Deploy a Render
+        run: echo "Render auto-deploya despues de que el CI pase"
