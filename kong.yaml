@@ -3,14 +3,18 @@ _transform: true
 
 services:
   - name: users-service
-    url: http://users-service:8080
+    url: https://user-bbey.onrender.com/users
+    routes:
+      - name: users-route
+        paths: [/api/users]
+        strip_path: true
+
+  - name: auth-service
+    url: https://user-bbey.onrender.com/auth
     routes:
       - name: auth-route
         paths: [/api/auth]
-        strip_path: false
-      - name: users-route
-        paths: [/api/users]
-        strip_path: false
+        strip_path: true
 
   - name: cart-service
     url: https://cart-49o2.onrender.com/carts
@@ -61,11 +65,11 @@ plugins:
       methods: [GET, POST, PUT, DELETE, OPTIONS, PATCH]
       headers: [Authorization, Content-Type, Accept]
 
-  # - name: request-transformer
-  #   config:
-  #     add:
-  #       headers:
-  #         - "X-Internal-Token: internal-token"
+  - name: request-transformer
+    config:
+      add:
+        headers:
+          - "X-Internal-Token: ${{env INTERNAL_SECRET_TOKEN}}"
 
   - name: rate-limiting
     config:
