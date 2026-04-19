@@ -22,6 +22,10 @@ services:
       - name: cart-route
         paths: [/api/carts]
         strip_path: true
+    plugins:
+      - name: jwt
+        config:
+          claims_to_verify: [exp]
 
   - name: products-service
     url: https://products-d72j.onrender.com/products
@@ -50,6 +54,10 @@ services:
       - name: orders-route
         paths: [/api/orders]
         strip_path: true
+    plugins:
+      - name: jwt
+        config:
+          claims_to_verify: [exp]
 
   - name: notifications-service
     url: http://notifications-service:8080
@@ -69,7 +77,7 @@ plugins:
     config:
       add:
         headers:
-          - "X-Internal-Token: ${{env INTERNAL_SECRET_TOKEN}}"
+          - "X-Internal-Token: ${INTERNAL_SECRET_TOKEN}"
 
   - name: rate-limiting
     config:
@@ -85,3 +93,12 @@ plugins:
       hour: 50
       policy: local
       limit_by: ip
+
+consumers:
+  - username: "bazaar-app"
+
+jwt_secrets:
+  - consumer: "bazaar-app"
+    key: "bazaar-app"
+    secret: "${SECRET_KEY}"
+    algorithm: "HS256"

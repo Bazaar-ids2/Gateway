@@ -1,6 +1,11 @@
 FROM kong:3.6
 
-COPY kong.yaml /kong/declarative/kong.yaml
+USER root
+RUN apt-get update && apt-get install -y gettext-base
+
+COPY kong.yaml.template /kong/declarative/kong.yaml.template
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 ENV KONG_DATABASE=off
 ENV KONG_DECLARATIVE_CONFIG=/kong/declarative/kong.yaml
@@ -12,3 +17,5 @@ ENV KONG_PROXY_LISTEN="0.0.0.0:8000"
 ENV KONG_ADMIN_LISTEN="0.0.0.0:8001"
 
 EXPOSE 8000 8001
+
+ENTRYPOINT ["/entrypoint.sh"]
