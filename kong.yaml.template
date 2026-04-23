@@ -22,10 +22,11 @@ services:
       - name: cart-route
         paths: [/api/carts]
         strip_path: true
-    # plugins:
-    #   - name: jwt
-    #     config:
-    #       claims_to_verify: [exp]
+    plugins:
+      - name: jwt-claims-headers
+        config:
+          secret_key: "${SECRET_KEY}"
+          algorithm: "${ALGORITHM}"
 
   - name: products-service
     url: https://products-d72j.onrender.com/products
@@ -54,10 +55,11 @@ services:
       - name: orders-route
         paths: [/api/orders]
         strip_path: true
-    # plugins:
-    #   - name: jwt
-    #     config:
-    #       claims_to_verify: [exp]
+    plugins:
+      - name: jwt-claims-headers
+        config:
+          secret_key: "${SECRET_KEY}"
+          algorithm: "${ALGORITHM}"
 
   - name: notifications-service
     url: http://notifications-service:8080
@@ -93,12 +95,3 @@ plugins:
       hour: 50
       policy: local
       limit_by: ip
-
-consumers:
-  - username: "bazaar-app"
-
-jwt_secrets:
-  - consumer: "bazaar-app"
-    key: "bazaar-app"
-    secret: "${SECRET_KEY}"
-    algorithm: "HS256"
