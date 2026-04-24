@@ -31,9 +31,20 @@ services:
   - name: products-service
     url: https://products-d72j.onrender.com/products
     routes:
-      - name: products-route
+      - name: products-public-route
         paths: [/api/products]
+        methods: [GET]
         strip_path: true
+
+      - name: products-private-route
+        paths: [/api/products]
+        methods: [POST, PUT, DELETE, PATCH]
+        strip_path: true
+        plugins:
+          - name: jwt-claims-headers
+            config:
+              secret_key: "${SECRET_KEY}"
+              algorithm: "${ALGORITHM}"
 
   - name: category-service
     url: https://products-d72j.onrender.com/category
