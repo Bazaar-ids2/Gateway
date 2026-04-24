@@ -38,6 +38,7 @@ jobs:
           curl -sf http://localhost:8001/services | grep -q "users-service"
           curl -sf http://localhost:8001/services | grep -q "products-service"
           curl -sf http://localhost:8001/services | grep -q "orders-service"
+          curl -sf http://localhost:8001/services | grep -q "orders-mp-service"
           curl -sf http://localhost:8001/services | grep -q "cart-service"
           echo "Todos los servicios cargados"
 
@@ -47,6 +48,7 @@ jobs:
           curl -sf http://localhost:8001/routes | grep -q "products-public-route"
           curl -sf http://localhost:8001/routes | grep -q "products-private-route"
           curl -sf http://localhost:8001/routes | grep -q "orders-route"
+          curl -sf http://localhost:8001/routes | grep -q "orders-mercadopago-route"
           curl -sf http://localhost:8001/routes | grep -q "cart-route"
           echo "Todas las rutas configuradas"
 
