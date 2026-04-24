@@ -44,7 +44,8 @@ jobs:
       - name: Validar rutas
         run: |
           curl -sf http://localhost:8001/routes | grep -q "auth-route"
-          curl -sf http://localhost:8001/routes | grep -q "products-route"
+          curl -sf http://localhost:8001/routes | grep -q "products-public-route"
+          curl -sf http://localhost:8001/routes | grep -q "products-private-route"
           curl -sf http://localhost:8001/routes | grep -q "orders-route"
           curl -sf http://localhost:8001/routes | grep -q "cart-route"
           echo "Todas las rutas configuradas"
