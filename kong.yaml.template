@@ -84,6 +84,9 @@ services:
             config:
               replace:
                 uri: "/orders/mercadoPago/payments"
+              add:
+                headers:
+                  - "X-Internal-Token: ${INTERNAL_SECRET_TOKEN}"
 
   - name: notifications-service
     url: http://notifications-service:8080
