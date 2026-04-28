@@ -113,7 +113,8 @@ plugins:
       minute: 100
       hour: 1000
       policy: local
-      limit_by: ip
+      limit_by: header
+      header_name: X-Forwarded-For
 
   - name: rate-limiting
     route: auth-route
@@ -121,4 +122,5 @@ plugins:
       minute: 10
       hour: 50
       policy: local
-      limit_by: ip
+      limit_by: header
+      header_name: X-Forwarded-For
