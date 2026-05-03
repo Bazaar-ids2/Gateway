@@ -60,6 +60,18 @@ services:
         paths: [/api/vouchers]
         strip_path: true
 
+  - name: wishlist-service
+    url: https://products-d72j.onrender.com/wishlist
+    routes:
+      - name: wishlist-route
+        paths: [/api/wishlist]
+        strip_path: true
+        plugins:
+          - name: jwt-claims-headers
+            config:
+              secret_key: "${SECRET_KEY}"
+              algorithm: "${ALGORITHM}"
+
   - name: orders-service
     url: https://orders-jaf8.onrender.com/orders
     routes:
