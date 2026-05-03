@@ -52,6 +52,18 @@ jobs:
           curl -sf http://localhost:8001/routes | grep -q "cart-route"
           echo "Todas las rutas configuradas"
 
+      - name: Validar plugins custom cargados
+        run: |
+          curl -sf http://localhost:8001/plugins | grep -q "jwt-claims-headers"
+          curl -sf http://localhost:8001/plugins | grep -q "cancel-order-orchestrator"
+          echo "Plugins custom cargados"
+
+      - name: Validar plugin cancel-order-orchestrator en ruta de orders
+        run: |
+          ORDERS_PLUGINS=$(curl -sf http://localhost:8001/routes/orders-route/plugins)
+          echo "$ORDERS_PLUGINS" | grep -q "cancel-order-orchestrator"
+          echo "Plugin cancel-order-orchestrator configurado en orders-route"
+
       - name: Mostrar logs en caso de fallo
         if: failure()
         run: docker compose logs kong
