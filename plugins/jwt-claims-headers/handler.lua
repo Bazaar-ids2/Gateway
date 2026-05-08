@@ -37,6 +37,9 @@ function JwtClaimsHeadersHandler:access(conf)
   if claims.email then
     kong.service.request.set_header("X-User-Email", claims.email)
   end
+  if claims.is_admin ~= nil then
+    kong.service.request.set_header("X-User-Admin", tostring(claims.is_admin))
+  end
 end
 
 return JwtClaimsHeadersHandler
