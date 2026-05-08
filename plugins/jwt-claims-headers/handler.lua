@@ -27,6 +27,7 @@ function JwtClaimsHeadersHandler:access(conf)
   end
 
   local claims = jwt_obj.claims
+  local is_admin = claims.is_admin == true
   if claims.exp and claims.exp < os.time() then
     return kong.response.exit(401, { message = "Token expired" })
   end
@@ -37,9 +38,7 @@ function JwtClaimsHeadersHandler:access(conf)
   if claims.email then
     kong.service.request.set_header("X-User-Email", claims.email)
   end
-  if claims.is_admin ~= nil then
-    kong.service.request.set_header("X-User-Admin", tostring(claims.is_admin))
-  end
+  kong.service.request.set_header("X-User-Admin", tostring(is_admin))
 end
 
 return JwtClaimsHeadersHandler
