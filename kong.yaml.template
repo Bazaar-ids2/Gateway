@@ -9,6 +9,18 @@ services:
         paths: [/api/users]
         strip_path: true
 
+  - name: admin-users-service
+    url: https://user-bbey.onrender.com/admin/users
+    routes:
+      - name: admin-users-route
+        paths: [/api/admin/users]
+        strip_path: true
+        plugins:
+          - name: jwt-claims-headers
+            config:
+              secret_key: "${SECRET_KEY}"
+              algorithm: "${ALGORITHM}"
+
   - name: auth-service
     url: https://user-bbey.onrender.com/auth
     routes:
