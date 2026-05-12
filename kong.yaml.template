@@ -20,6 +20,8 @@ services:
             config:
               secret_key: "${SECRET_KEY}"
               algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
 
   - name: auth-service
     url: https://user-bbey.onrender.com/auth
@@ -39,6 +41,8 @@ services:
         config:
           secret_key: "${SECRET_KEY}"
           algorithm: "${ALGORITHM}"
+          users_url: "${USERS_URL}"
+          internal_token: "${INTERNAL_SECRET_TOKEN}"
 
   - name: products-service
     url: https://products-d72j.onrender.com/products
@@ -57,6 +61,8 @@ services:
             config:
               secret_key: "${SECRET_KEY}"
               algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
 
   - name: category-service
     url: https://products-d72j.onrender.com/category
@@ -83,6 +89,8 @@ services:
             config:
               secret_key: "${SECRET_KEY}"
               algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
 
   - name: orders-service
     url: https://orders-jaf8.onrender.com/orders
@@ -95,6 +103,8 @@ services:
             config:
               secret_key: "${SECRET_KEY}"
               algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
           - name: cancel-order-orchestrator
             config:
               orders_url: https://orders-jaf8.onrender.com
