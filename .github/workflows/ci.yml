@@ -18,6 +18,7 @@ jobs:
           INTERNAL_SECRET_TOKEN: ${{ secrets.INTERNAL_SECRET_TOKEN }}
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
           ALGORITHM: ${{ secrets.ALGORITHM }}
+          USERS_URL: ${{ secrets.USERS_URL }}
         run: docker compose up -d
 
       - name: Esperar que Kong esté healthy
