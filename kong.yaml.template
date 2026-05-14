@@ -9,6 +9,20 @@ services:
         paths: [/api/users]
         strip_path: true
 
+  - name: users-own-profile-service
+    url: https://user-bbey.onrender.com/users/me
+    routes:
+      - name: users-own-profile-route
+        paths: [/api/users/me]
+        strip_path: true
+        plugins:
+          - name: jwt-claims-headers
+            config:
+              secret_key: "${SECRET_KEY}"
+              algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
+
   - name: admin-users-service
     url: https://user-bbey.onrender.com/admin/users
     routes:
