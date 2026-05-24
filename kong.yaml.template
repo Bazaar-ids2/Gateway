@@ -144,11 +144,53 @@ services:
                   - "X-Internal-Token: ${INTERNAL_SECRET_TOKEN}"
 
   - name: notifications-service
-    url: http://notifications-service:8080
+    url: https://notifications-ovqf.onrender.com
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
     routes:
-      - name: notifications-route
-        paths: [/api/notifications]
+      - name: notifications-api
+        paths: [/notifications]
+        methods: [GET, PATCH, OPTIONS]
         strip_path: false
+        plugins:
+          - name: jwt-claims-headers
+            config:
+              secret_key: "${SECRET_KEY}"
+              algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
+
+      - name: fcm-tokens-api
+        paths: [/fcm-tokens]
+        methods: [POST, OPTIONS]
+        strip_path: false
+        plugins:
+          - name: jwt-claims-headers
+            config:
+              secret_key: "${SECRET_KEY}"
+              algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
+
+      - name: notifications-docs-ui
+        paths: [/notifications/docs]
+        strip_path: true
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: "/api"
+
+      - name: notifications-docs-json
+        paths: [/notifications/docs/json]
+        strip_path: true
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: "/api-json"
 
 plugins:
   - name: cors
@@ -165,8 +207,8 @@ plugins:
 
   - name: rate-limiting
     config:
-      minute: 100
-      hour: 1000
+      minute: 200
+      hour: 2000
       policy: local
       limit_by: header
       header_name: X-Forwarded-For
