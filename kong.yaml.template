@@ -34,6 +34,8 @@ services:
             config:
               secret_key: "${SECRET_KEY}"
               algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
 
   - name: admin-metrics-orders-service
     url: https://orders-jaf8.onrender.com/orders/admin/metrics
@@ -46,6 +48,8 @@ services:
             config:
               secret_key: "${SECRET_KEY}"
               algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
 
   - name: admin-users-service
     url: https://user-bbey.onrender.com/admin/users
