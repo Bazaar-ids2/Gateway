@@ -23,6 +23,30 @@ services:
               users_url: "${USERS_URL}"
               internal_token: "${INTERNAL_SECRET_TOKEN}"
 
+  - name: admin-metrics-users-service
+    url: https://user-bbey.onrender.com/admin/metrics/users
+    routes:
+      - name: admin-metrics-users-route
+        paths: [/api/admin/metrics/users]
+        strip_path: true
+        plugins:
+          - name: jwt-claims-headers
+            config:
+              secret_key: "${SECRET_KEY}"
+              algorithm: "${ALGORITHM}"
+
+  - name: admin-metrics-orders-service
+    url: https://orders-jaf8.onrender.com/orders/admin/metrics
+    routes:
+      - name: admin-metrics-orders-route
+        paths: [/api/admin/metrics/orders]
+        strip_path: true
+        plugins:
+          - name: jwt-claims-headers
+            config:
+              secret_key: "${SECRET_KEY}"
+              algorithm: "${ALGORITHM}"
+
   - name: admin-users-service
     url: https://user-bbey.onrender.com/admin/users
     routes:
