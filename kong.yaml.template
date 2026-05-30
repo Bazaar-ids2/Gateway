@@ -180,7 +180,7 @@ services:
     routes:
       - name: notifications-api
         paths: [/notifications]
-        methods: [GET, PATCH, OPTIONS]
+        methods: [GET, PATCH, OPTIONS, POST]
         strip_path: false
         plugins:
           - name: jwt-claims-headers
