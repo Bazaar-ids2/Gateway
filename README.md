@@ -30,3 +30,36 @@ Este repositorio contiene la configuración del API Gateway del proyecto, constr
   - Si el usuario está bloqueado, rechaza el request con `403`.
 - **cancel-order-orchestrator** (ruta `/api/orders`): Intercepta requests `PATCH` con `status: CANCELLED`, orquesta la cancelación y luego restaura el stock.
 - **request-transformer** (ruta `/api/orders/mercadoPago/payments`): Agrega `X-Internal-Token` y redirige el webhook de MercadoPago al endpoint correcto.
+
+
+## Setup Local
+
+### Requisitos Previos
+
+- [Docker](https://docs.docker.com/get-docker/)
+- [Docker Compose](https://docs.docker.com/compose/install/)
+
+### Ejecución con Docker Compose
+
+Se utiliza Docker Compose para levantar el API Gateway localmente, procesando la plantilla `kong.yaml.template` mediante `entrypoint.sh` para establecer la configuración sin necesidad de base de datos (DB-less mode).
+
+1. Se abre una terminal en la raíz de este proyecto (donde se encuentra el `docker-compose.yml`).
+2. Se construye y levanta los contenedores en segundo plano:
+
+   ```bash
+   docker-compose up -d --build
+   ```
+
+3. Verificar que Kong esté en ejecución. Por defecto, Kong atiende las peticiones entrantes en el puerto `8000`:
+
+   ```bash
+   curl -i http://localhost:8000/
+   ```
+
+### Detener los servicios
+
+Para detener y limpiar los contenedores levantados, ejecuta:
+
+```bash
+docker-compose down
+```
