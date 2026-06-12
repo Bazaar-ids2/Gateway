@@ -51,6 +51,20 @@ services:
               users_url: "${USERS_URL}"
               internal_token: "${INTERNAL_SECRET_TOKEN}"
 
+  - name: admin-metrics-categories-service
+    url: https://orders-jaf8.onrender.com/orders/admin/metrics/categories
+    routes:
+      - name: admin-metrics-categories-route
+        paths: [/api/admin/metrics/categories]
+        strip_path: true
+        plugins:
+          - name: jwt-claims-headers
+            config:
+              secret_key: "${SECRET_KEY}"
+              algorithm: "${ALGORITHM}"
+              users_url: "${USERS_URL}"
+              internal_token: "${INTERNAL_SECRET_TOKEN}"
+
   - name: admin-users-service
     url: https://user-bbey.onrender.com/admin/users
     routes:
